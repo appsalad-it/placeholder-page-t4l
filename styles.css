@@ -141,10 +141,20 @@ body {
 .sub {
   font-size: 0.9375rem;
   color: var(--text-muted);
-  margin: 0 0 2.25rem;
+  margin: 0 0 2rem;
   line-height: 1.5;
   opacity: 0;
   animation: text-in 0.8s var(--ease-out-expo) 0.65s forwards;
+}
+
+/* CTA group */
+.cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  opacity: 0;
+  animation: text-in 0.8s var(--ease-out-expo) 0.8s forwards;
 }
 
 @keyframes text-in {
@@ -206,6 +216,22 @@ body {
   justify-content: center;
 }
 
+.cta--instagram {
+  background: var(--slate);
+  box-shadow: 0 0 0 0 rgba(90, 108, 125, 0.4);
+}
+
+.cta--instagram:hover {
+  background: #6b7d8e;
+  box-shadow: 0 8px 24px -4px rgba(90, 108, 125, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.cta--instagram:focus {
+  box-shadow: 0 0 0 3px var(--bg-elevated),
+    0 0 0 5px var(--slate);
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .gradient-orb,
@@ -213,13 +239,15 @@ body {
   .logo-wrap,
   .tagline,
   .sub,
-  .cta {
+  .cta,
+  .cta-group {
     animation: none;
   }
   .logo-wrap,
   .tagline,
   .sub,
-  .cta {
+  .cta,
+  .cta-group {
     opacity: 1;
   }
 }
